@@ -45,6 +45,7 @@
 
   <tr><th colspan="2" class="seccion">Apariciones</th></tr>
   <tr><th>Debut</th><td><i>Funkin' 2022</i> (creepypasta)</td></tr>
+  <tr><th>Apariciones</th><td><i>Funkin' 2022<br>Funkin' 2022 - Week 2</i></td></tr>
   <tr><th>Juegos</th><td><a href="#">FNF 2022 Build</a> (adaptación jugable)</td></tr>
 
   <tr><th colspan="2" class="seccion">Creación</th></tr>
@@ -82,6 +83,7 @@
   <div class="pestanas">
   <button class="pestana activa" data-panel="autor">Historia general</button>
   <button class="pestana" data-panel="creepypasta">FUNKIN' 2022</button>
+  <button class="pestana" data-panel="creepypastapt2">WEEK 2</button>
   <button class="pestana" data-panel="mod">FNF 2022 BUILD</button>
 </div>
 
@@ -100,13 +102,19 @@
 <div class="panel" id="creepypasta" hidden>
   <p>El viernes 13 de mayo de 2022, un chico llamado Kyle descargó el archivo para su colección. Esa misma noche, intrigado por saber si de verdad se trataba de una versión beta, decidió analizar el código fuente y compilar la build junto a uno de sus amigos.</p>
   <p>No había grandes cambios respecto al original, salvo un menú de minijuegos muy inestable: no pudo jugar ninguno, porque el juego se cerraba. Kyle no alcanzó a investigar mucho más, ya que tuvo que irse a dormir.</p>
-  <p>Al día siguiente, Kyle no asistió a clases, pues se había eximido del ramo y tenía tiempo libre. Mientras seguía investigando el juego, encontró rastros que había dejado Paul, los cuales detallaban la verdadera naturaleza del juego y de X.</p>
+  <p>Al día siguiente, Kyle no asistió a clases. El seguía investigando el juego, encontró rastros que había dejado Paul, los cuales detallaban la verdadera naturaleza del juego y de X.</p>
   <p>Después de aquel día, no se supo nada más de Kyle, que figuró como desaparecido. Lo mismo ocurrió con Alan, uno de sus amigos más cercanos, quien se esfumó tras indagar en el código fuente.</p>
   <p>Varias semanas después, Kyle fue encontrado muerto, flotando en un lago junto a su auto. Lo halló su mejor amigo, Tom, que estaba de campamento con su amiga Lucy. La policía atribuyó la muerte a un accidente de tránsito.</p>
   <p>Tras pegar carteles de "Se busca" para agilizar la búsqueda de Alan, Tom decidió ir a casa de Kyle para revisar su computadora. Los tres tenían un grupo donde hablaban de muchas cosas, y allí Kyle había mencionado el archivo que descargó.</p>
   <p>Según entendía Tom, se trataba de una supuesta versión de desarrollo de la Semana 4 con material inédito del juego. El archivo se habría compartido originalmente en 4chan un viernes 13 y muchos usuarios lo habían descargado, incluido su mejor amigo, así que sospechó que algo más oscuro estaba ocurriendo.</p>
   <p>Cuando regresó a casa, no quiso contar lo que vio aquella noche. No llegó a perder la cordura, pero parece sufrir constantes ataques de paranoia y apenas puede dormir tranquilo.</p>
   <p>Lo último que se sabe, gracias a él, es que conserva un pendrive con una copia de seguridad del código fuente y el ejecutable, completamente funcional, de aquella extraña versión de FNF.</p>
+</div>
+
+  <div class="panel" id="creepypastapt2" hidden>
+  <p>Tres semanas después de su visita a la casa de Kyle, Tom sigue sufriendo las consecuencias de lo que descubrió aquella noche. Incapaz de recuperar su tranquilidad, decide investigar nuevamente la extraña versión de Friday Night Funkin' que conserva en un pendrive.</p>
+  <p>Sin embargo, pronto encuentra un mensaje inesperado de Paul, una de las personas atrapadas dentro del juego. Siguiendo sus indicaciones, Tom comienza a explorar los niveles en busca de caminos secretos y pistas que revelen más sobre aquel extraño mundo y la criatura que lo controla.</p>
+  <p>Lo que encuentra es mucho peor de lo que imaginaba. Entre víctimas atrapadas en cuerpos ajenos, escenarios convertidos en auténticas pesadillas y registros ocultos, Tom empieza a descubrir que todavía hay secretos que 2022X no quiere que salgan a la luz.</p>
 </div>
 
 <div class="panel" id="mod" hidden>
@@ -133,10 +141,10 @@
     <li>Curiosamente, 22X "respeta" la relación entre BF y GF,
       así que aunque no va tras ella, no la trata mejor que a cualquier otro de sus vessels.</li>
     <li>2022x era originalmente una "custom skin" para Outcome Memories hecha por MisterSaiyan; pero dado a que iba a salir en halloween, se decidio en crearle
-    una creepypasta que sirva como un material de apoyo </li>
+    una creepypasta que sirva como un material de apoyo</li>
   </ul>
 
-  <button id="sonido">Silenciar</button>
+  <button id="sonido">Silenciar Ambiente</button>
 </main>
 
 <audio id="intro" src="intro.mp3" preload="auto"></audio>
@@ -167,31 +175,23 @@
   });
 </script>
 
-<audio id="respiracion" src="respiracion.mp3" preload="auto" loop></audio>
 <script>
-  {
+{
   const inicio = document.getElementById('inicio');
-  const respiracion = document.getElementById('respiracion');
   let saliendo = false, entrar = false;
-
-  respiracion.play().catch(() => {});
 
   window.addEventListener('click', (e) => {
     if (!e.target.closest('#inicio') || entrar) return;
     e.stopImmediatePropagation();
     if (saliendo) return;
 
-    // fuera del botón: solo activa la respiración
-    if (!e.target.closest('#entrar')) {
-      respiracion.play().catch(() => {});
-      return;
-    }
+    // solo el botón permite entrar
+    if (!e.target.closest('#entrar')) return;
 
     saliendo = true;
     inicio.classList.add('apagar');
 
     setTimeout(() => {
-      respiracion.pause();
       entrar = true;
       inicio.click();
     }, 1500);
@@ -241,12 +241,10 @@
 }
 </script>
 
-<script>
+  <script>
   document.getElementById('aviso').addEventListener('click', (e) => {
     if (e.target.closest('.prueba-Button')) return;
-
     e.currentTarget.remove();
-    document.getElementById('respiracion').play().catch(() => {});
   });
 </script>
 
