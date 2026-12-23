@@ -79,7 +79,7 @@ aside { padding:0 0 8px; background:#1d1928; border:1px solid #3d3456; border-ra
 aside img { display:block; width:100%; }
 aside table { font-size:14px; line-height:1.4; }
 aside th, aside td { border:none; padding:7px 14px; }
-aside th { width:38%; color:#b79cff; font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+aside th { width:38%; color:#b79cff; font-size:12px; text-transform:capitalize; letter-spacing:.5px; }
 aside .seccion { background:linear-gradient(90deg,#1d1928,#4b3b7a,#1d1928); color:#fff; text-align:center; font-size:13px; letter-spacing:2px; padding:8px; }
 aside a { color:#ffc500; }
 
