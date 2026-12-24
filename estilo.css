@@ -116,3 +116,12 @@ aside th, aside td { overflow-wrap: anywhere; }
 #entrar { position:absolute; left:50%; bottom:12%; translate:-50% 0; width:180px; z-index:1; cursor:pointer; transition:scale .2s; }
 
 #inicio::before { z-index: 2; pointer-events: none; }
+
+/* Pestañas de la ficha de víctimas */
+.vtabs { display:flex; flex-wrap:wrap; justify-content:center; border-bottom:1px solid #3d3456; margin-bottom:8px; }
+.vtab { background:none; border:0; border-bottom:3px solid transparent; color:#888; padding:8px 12px; font:inherit; font-weight:bold; cursor:pointer; transition:.2s; }
+.vtab:hover { color:#ddd; }
+.vtab.activa { color:#ffc500; border-bottom-color:#ffc500; }
+.vpanel { animation:aparecer .5s ease; }
+
+#wiki.visible { display: flow-root; }
