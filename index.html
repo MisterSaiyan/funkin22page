@@ -259,7 +259,7 @@
 </main>
 
 
-<audio id="intro" src="intro.mp3" preload="auto"></audio>
+<audio id="intro" preload="auto"></audio>
 <audio id="fondo" src="0202GhostsItb.ogg" preload="auto" loop></audio>
 
 <script src="script.js"></script>
@@ -328,6 +328,15 @@
     botonImg.src = cuadros[i];
     i = (i + 1) % cuadros.length;
   }, 1000 / 24); // 24 cuadros por segundo, como en Animate
+</script>
+
+  <script>
+{
+  const intro = document.getElementById('intro');
+  const opciones = ['Intro.wav', 'Intro_2.wav'];
+  intro.src = opciones[Math.random() < 0.5 ? 0 : 1];
+  intro.load();
+}
 </script>
 
 <audio id="snd-hover" src="hover.ogg" preload="auto"></audio> 
